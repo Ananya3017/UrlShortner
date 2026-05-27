@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SnapURL — Premium URL Shortener & Analytics</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="app.css">
+</head>
+<body>
+    <!-- Background glow objects for Glassmorphism -->
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+    <div class="glow-orb orb-3"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-bolt logo-icon"></i>
+                <span class="logo-text">Snap<span class="gradient-text">URL</span></span>
+            </div>
+            <div class="header-status">
+                <span class="pulse-dot"></span>
+                <span class="status-text">Server Active</span>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Hero / Input Section -->
+            <section class="hero-section">
+                <h1 class="hero-title">Shorten Your Links, <br><span class="gradient-text">Expand Your Reach</span></h1>
+                <p class="hero-subtitle">Create memorable, trackable short URLs and inspect their real-time performance analytics in a snap.</p>
+
+                <!-- Shortener Card -->
+                <div class="card shortener-card">
+                    <form id="shorten-form" class="shorten-form">
+                        <div class="input-group">
+                            <i class="fa-solid fa-link input-icon"></i>
+                            <input 
+                                type="text" 
+                                id="url-input" 
+                                placeholder="Paste your long URL here (e.g. https://example.com/very/long/path)" 
+                                required
+                                autocomplete="off"
+                            >
+                            <button type="submit" class="btn btn-primary" id="submit-btn">
+                                <span class="btn-text">Shorten Now</span>
+                                <i class="fa-solid fa-arrow-right btn-icon"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Statistics Grid -->
+            <section class="stats-section">
+                <div class="stats-grid">
+                    <div class="card stats-card">
+                        <div class="stats-icon-container bg-violet">
+                            <i class="fa-solid fa-link"></i>
+                        </div>
+                        <div class="stats-info">
+                            <h3 id="stat-total-links">0</h3>
+                            <p>Total Shortened</p>
+                        </div>
+                    </div>
+                    <div class="card stats-card">
+                        <div class="stats-icon-container bg-pink">
+                            <i class="fa-solid fa-chart-simple"></i>
+                        </div>
+                        <div class="stats-info">
+                            <h3 id="stat-total-clicks">0</h3>
+                            <p>Total Click Count</p>
+                        </div>
+                    </div>
+                    <div class="card stats-card">
+                        <div class="stats-icon-container bg-blue">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <div class="stats-info">
+                            <h3 id="stat-avg-clicks" class="text-truncate">0.0</h3>
+                            <p>Avg. Clicks / Link</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- URL Table / History Section -->
+            <section class="history-section">
+                <div class="section-header">
+                    <h2><i class="fa-solid fa-clock-rotate-left header-icon"></i> Recent Link History</h2>
+                    <button class="btn btn-secondary btn-sm" id="refresh-btn">
+                        <i class="fa-solid fa-rotate"></i> Refresh
+                    </button>
+                </div>
+
+                <div class="card table-card">
+                    <div class="table-responsive">
+                        <table class="url-table">
+                            <thead>
+                                <tr>
+                                    <th>Original URL</th>
+                                    <th>Shortened Link</th>
+                                    <th>Clicks</th>
+                                    <th class="actions-header">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="url-table-body">
+                                <!-- Dynamic rows added by JS -->
+                                <tr class="empty-row">
+                                    <td colspan="4">
+                                        <div class="empty-state">
+                                            <i class="fa-regular fa-folder-open empty-icon"></i>
+                                            <p>No links shortened yet. Paste a link above to get started!</p>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>&copy; 2026 SnapURL. Created as a premium URL shortener.</p>
+        </footer>
+    </div>
+
+    <!-- Details / QR Modal -->
+    <div class="modal-overlay" id="url-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h3>Link Details & QR Code</h3>
+                <button class="close-btn" id="close-modal-btn">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="qr-container">
+                    <img id="modal-qr-image" src="" alt="QR Code">
+                    <p class="qr-label">Scan to open URL</p>
+                </div>
+                <div class="details-list">
+                    <div class="detail-item">
+                        <span class="detail-label">Original URL</span>
+                        <a id="modal-original-url" href="#" target="_blank" class="detail-val link-anchor text-truncate"></a>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Shortened URL</span>
+                        <div class="copy-input-group">
+                            <input type="text" id="modal-short-url" readonly>
+                            <button class="btn btn-secondary btn-sm" id="modal-copy-btn">
+                                <i class="fa-regular fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Performance</span>
+                        <div class="performance-badge">
+                            <i class="fa-solid fa-chart-line"></i>
+                            <span id="modal-clicks">0 clicks</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <!-- Custom JS -->
+    <script src="app.js"></script>
+</body>
+</html>
